@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "509739871910",
+    "project_id": "home-asis-c2863",
+    "storage_bucket": "home-asis-c2863.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:509739871910:android:3719059c079530068d8e67",
+        "android_client_info": {
+          "package_name": "com.example.homeasis_selesai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWIhLuOVzOi3_K5izmwZ01pR4QCbCISRo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
