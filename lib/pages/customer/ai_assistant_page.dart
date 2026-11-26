@@ -5,7 +5,10 @@ import '../../models/models.dart';
 import '../../services/gemini_ai_service.dart';
 import '../../state/app_state.dart';
 
-class AiAssistantPage extends StatefulWidget {
+// ---------------------------------------------------------------------------
+// Model data pesan chat
+// ---------------------------------------------------------------------------
+class ChatMessage {
   final String text;
   final bool isUser;
   final DateTime timestamp;
@@ -17,6 +20,9 @@ class AiAssistantPage extends StatefulWidget {
   }) : timestamp = timestamp ?? DateTime.now();
 }
 
+// ---------------------------------------------------------------------------
+// Halaman utama AI Assistant
+// ---------------------------------------------------------------------------
 class AiAssistantPage extends StatefulWidget {
   const AiAssistantPage({super.key});
 
@@ -159,7 +165,8 @@ class _AiAssistantPageState extends State<AiAssistantPage> {
                       _messages
                         ..clear()
                         ..add(ChatMessage(
-                          text: 'Percakapan baru dimulai. Ada yang bisa saya bantu?',
+                          text:
+                              'Percakapan baru dimulai. Ada yang bisa saya bantu?',
                           isUser: false,
                         ));
                       _history.clear();
@@ -201,8 +208,7 @@ class _AiAssistantPageState extends State<AiAssistantPage> {
                 controller: _scrollController,
                 padding: const EdgeInsets.symmetric(
                     horizontal: 16, vertical: 12),
-                itemCount:
-                    _messages.length + (_isTyping ? 1 : 0),
+                itemCount: _messages.length + (_isTyping ? 1 : 0),
                 itemBuilder: (context, index) {
                   if (index == _messages.length) {
                     return const _TypingIndicatorBubble();
@@ -269,8 +275,8 @@ class _InputArea extends StatelessWidget {
                 hintText: isTyping
                     ? 'Menunggu respons...'
                     : 'Tanyakan tentang masalah rumah Anda...',
-                hintStyle: TextStyle(
-                    fontSize: 13, color: Colors.grey.shade500),
+                hintStyle:
+                    TextStyle(fontSize: 13, color: Colors.grey.shade500),
                 contentPadding: const EdgeInsets.symmetric(
                     horizontal: 16, vertical: 12),
                 filled: true,
@@ -329,8 +335,7 @@ class _MessageBubble extends StatelessWidget {
         ),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color:
-              isUser ? scheme.primary : const Color(0xFFEFEFF4),
+          color: isUser ? scheme.primary : const Color(0xFFEFEFF4),
           borderRadius: BorderRadius.only(
             topLeft: const Radius.circular(16),
             topRight: const Radius.circular(16),
@@ -387,8 +392,7 @@ class _TypingIndicatorBubbleState extends State<_TypingIndicatorBubble>
       alignment: Alignment.centerLeft,
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 4),
-        padding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: const BoxDecoration(
           color: Color(0xFFEFEFF4),
           borderRadius: BorderRadius.only(
@@ -404,15 +408,11 @@ class _TypingIndicatorBubbleState extends State<_TypingIndicatorBubble>
             return Row(
               mainAxisSize: MainAxisSize.min,
               children: List.generate(3, (i) {
-                // Setiap titik beranimasi bergantian
                 final t = (_controller.value - (i * 0.25)) % 1.0;
-                final scale = 0.6 +
-                    0.4 *
-                        (1 - (t - 0.5).abs() * 2)
-                            .clamp(0.0, 1.0);
+                final scale =
+                    0.6 + 0.4 * (1 - (t - 0.5).abs() * 2).clamp(0.0, 1.0);
                 return Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 3),
+                  padding: const EdgeInsets.symmetric(horizontal: 3),
                   child: Transform.scale(
                     scale: scale,
                     child: Container(
