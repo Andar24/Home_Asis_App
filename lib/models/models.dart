@@ -1,0 +1,282 @@
+import 'package:flutter/material.dart';
+
+enum UserRole { customer, worker, admin }
+
+extension UserRoleLabel on UserRole {
+  String get label {
+    switch (this) {
+      case UserRole.customer:
+        return 'Pelanggan';
+      case UserRole.worker:
+        return 'Mitra Pekerja';
+      case UserRole.admin:
+        return 'Administrator';
+    }
+  }
+}
+
+enum VerificationStatus { unverified, pending, verified, rejected }
+
+extension VerificationStatusLabel on VerificationStatus {
+  String get label {
+    switch (this) {
+      case VerificationStatus.unverified:
+        return 'Belum Verifikasi';
+      case VerificationStatus.pending:
+        return 'Menunggu Peninjauan';
+      case VerificationStatus.verified:
+        return 'Terverifikasi';
+      case VerificationStatus.rejected:
+        return 'Ditolak';
+    }
+  }
+
+  Color get color {
+    switch (this) {
+      case VerificationStatus.unverified:
+        return Colors.grey;
+      case VerificationStatus.pending:
+        return const Color(0xFFF9A825);
+      case VerificationStatus.verified:
+        return const Color(0xFF2E7D32);
+      case VerificationStatus.rejected:
+        return const Color(0xFFC62828);
+    }
+  }
+}
+
+enum BookingStatus { pending, accepted, ongoing, completed, cancelled }
+
+extension BookingStatusLabel on BookingStatus {
+  String get label {
+    switch (this) {
+      case BookingStatus.pending:
+        return 'Menunggu Konfirmasi';
+      case BookingStatus.accepted:
+        return 'Menunggu Pembayaran';
+      case BookingStatus.ongoing:
+        return 'Sedang Dikerjakan';
+      case BookingStatus.completed:
+        return 'Selesai';
+      case BookingStatus.cancelled:
+        return 'Dibatalkan';
+    }
+  }
+
+  Color get color {
+    switch (this) {
+      case BookingStatus.pending:
+        return const Color(0xFFF9A825);
+      case BookingStatus.accepted:
+        return const Color(0xFF1E88E5);
+      case BookingStatus.ongoing:
+        return const Color(0xFF00796B);
+      case BookingStatus.completed:
+        return const Color(0xFF2E7D32);
+      case BookingStatus.cancelled:
+        return const Color(0xFFC62828);
+    }
+  }
+}
+
+enum NotificationType { pesanan, pembayaran, promo, sistem }
+
+extension NotificationTypeMeta on NotificationType {
+  IconData get icon {
+    switch (this) {
+      case NotificationType.pesanan:
+        return Icons.receipt_long_rounded;
+      case NotificationType.pembayaran:
+        return Icons.account_balance_wallet_rounded;
+      case NotificationType.promo:
+        return Icons.local_offer_rounded;
+      case NotificationType.sistem:
+        return Icons.info_rounded;
+    }
+  }
+
+  String get label {
+    switch (this) {
+      case NotificationType.pesanan:
+        return 'Pesanan';
+      case NotificationType.pembayaran:
+        return 'Pembayaran';
+      case NotificationType.promo:
+        return 'Promo';
+      case NotificationType.sistem:
+        return 'Sistem';
+    }
+  }
+}
+
+class ServiceCategory {
+  final String id;
+  final String name;
+  final IconData icon;
+  bool isActive;
+
+  ServiceCategory({
+    required this.id,
+    required this.name,
+    required this.icon,
+    this.isActive = true,
+  });
+}
+
+class WorkerProfile {
+  final String id;
+  final String name;
+  final String username;
+  final String initials;
+  final Color avatarColor;
+  final String categoryId;
+  final String categoryName;
+  final String phone;
+  final String bio;
+  double rating;
+  int reviewCount;
+  final double distanceKm;
+  final int pricePerHour;
+  VerificationStatus verificationStatus;
+  bool isAvailable;
+  bool isBlocked;
+  String? nik;
+  String? ktpNamaOcr;
+  double? ocrConfidence;
+  String? ktpImageUrl;
+  String jamMulai;
+  String jamSelesai;
+  String jamIstirahatMulai;
+  String jamIstirahatSelesai;
+
+  WorkerProfile({
+    required this.id,
+    required this.name,
+    this.username = 'pekerja',
+    required this.initials,
+    required this.avatarColor,
+    required this.categoryId,
+    required this.categoryName,
+    required this.phone,
+    required this.bio,
+    required this.rating,
+    required this.reviewCount,
+    required this.distanceKm,
+    required this.pricePerHour,
+    this.verificationStatus = VerificationStatus.verified,
+    this.isAvailable = true,
+    this.isBlocked = false,
+    this.nik,
+    this.ktpNamaOcr,
+    this.ocrConfidence,
+    this.ktpImageUrl,
+    this.jamMulai = '08.00',
+    this.jamSelesai = '17.00',
+    this.jamIstirahatMulai = '12.00',
+    this.jamIstirahatSelesai = '13.00',
+  });
+
+  double get skorRekomendasi {
+    final skorJarak = (30 - distanceKm.clamp(0, 30)) / 30;
+    final skorRating = rating / 5.0;
+    return (skorJarak * 0.4) + (skorRating * 0.6);
+  }
+}
+
+class CustomerAccount {
+  final String id;
+  final String name;
+  final String username;
+  final String email;
+  final String phone;
+  bool isBlocked;
+
+  CustomerAccount({
+    required this.id,
+    required this.name,
+    required this.username,
+    required this.email,
+    required this.phone,
+    this.isBlocked = false,
+  });
+}
+
+class ReviewItem {
+  final String bookingId;
+  final int rating;
+  final String text;
+  final DateTime createdAt;
+  String? workerReply;
+
+  ReviewItem({
+    required this.bookingId,
+    required this.rating,
+    required this.text,
+    required this.createdAt,
+    this.workerReply,
+  });
+}
+
+class Booking {
+  final String id;
+  final String workerId;
+  final String workerName;
+  final String categoryName;
+  final String customerId;
+  final String customerName;
+  DateTime scheduledDate;
+  TimeOfDay scheduledTime;
+  BookingStatus status;
+  final int serviceFee;
+  final int adminFee;
+  String note;
+  bool isPaid;
+  String? paymentMethod;
+  bool workerClaimedDone;
+  final DateTime createdAt;
+  DateTime? respondDeadline;
+  ReviewItem? review;
+
+  Booking({
+    required this.id,
+    required this.workerId,
+    required this.workerName,
+    required this.categoryName,
+    this.customerId = '',
+    required this.customerName,
+    required this.scheduledDate,
+    required this.scheduledTime,
+    required this.status,
+    required this.serviceFee,
+    required this.adminFee,
+    this.note = '',
+    this.isPaid = false,
+    this.paymentMethod,
+    this.workerClaimedDone = false,
+    required this.createdAt,
+    this.respondDeadline,
+    this.review,
+  });
+
+  int get totalFee => serviceFee + adminFee;
+}
+
+class AppNotification {
+  final String id;
+  final String title;
+  final String body;
+  final DateTime time;
+  final NotificationType type;
+  final UserRole targetRole;
+  bool isRead;
+
+  AppNotification({
+    required this.id,
+    required this.title,
+    required this.body,
+    required this.time,
+    required this.type,
+    required this.targetRole,
+    this.isRead = false,
+  });
+}
